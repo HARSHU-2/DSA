@@ -9,7 +9,6 @@
 #     Display all products.
 #     Find the product with the highest price.
 #     Display products whose quantity is below a specified limit.
-
 class Node:
     def __init__(self, pid, pname, qty, price):
         self.pid = pid
@@ -23,7 +22,6 @@ class SLL:
     def __init__(self):
         self.head = None
 
-# 1. Add a new product
     def append(self, node):
         if self.head == None:
             self.head = node
@@ -33,33 +31,29 @@ class SLL:
                 temp = temp.next
                 temp.next = node
 
-# 2. Search product using Product ID
     def search(self, pid):
         temp = self.head
 
         while temp:
             if temp.pid == pid:
-                print("Product found:", temp.name)
+                print("Produxt found:", temp.pname)
                 return temp
             temp = temp.next
 
         print("Product not found")
         return None
 
-# 3. Update product quantity
     def update(self, pid, qty):
         temp = self.head
 
         while temp:
-            if pid == pid:
-                qty == qty
-                print("Quantity updated")
+            if temp.pid == pid:
+                temp.qty == qty
+                print("Quantity Updated")
                 return
             temp = temp.next
-
         print("Product not found")
 
-# 4. Delete discontinued product
     def delete(self, pid):
         temp = self.head
         prev = None
@@ -70,8 +64,7 @@ class SLL:
                     self.head = temp.next
                 else:
                     prev.next = temp.next
-
-                print("Product Deleted")
+                print("Product deleted")
                 return
 
             prev = temp
@@ -79,7 +72,6 @@ class SLL:
 
         print("Product not found")
 
-# 5. Display all products
     def display(self):
         temp = self.head
 
@@ -91,7 +83,6 @@ class SLL:
 
             temp = temp.next
 
-# 6. Find product with highest price
     def highest_price(self):
         if self.head == None:
             print("List is empty")
@@ -106,10 +97,9 @@ class SLL:
 
             temp = temp.next
 
-        print("Highest Price Product:", max_product.pname)
-        print("Price:", max_product.price)
+        print("Highest price product: ", max_product.pname)
+        print("Price: ", max_product.price)
 
-    # 7. Display products below specified quantity
     def low_quantity(self, limit):
         temp = self.head
 
@@ -121,11 +111,9 @@ class SLL:
 
 
 s = SLL()
-
 s.append(Node(101, "Rice", 10, 60))
 s.append(Node(102, "Sugar", 5, 45))
 s.append(Node(103, "Oil", 3, 150))
-s.append(Node(104, "Wheat", 20, 40))
 
 print("All Products:")
 s.display()
